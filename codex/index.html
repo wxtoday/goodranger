@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stick Fetch Meeting Randomizer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="setupScreen" class="setup-screen screen">
+        <div class="setup-glow" aria-hidden="true"></div>
+        <div class="setup-content">
+          <p class="eyebrow">Zoom order randomizer</p>
+          <h1>Stick Fetch</h1>
+          <div class="setup-panel">
+            <label for="nameInput">Presenter sticks</label>
+            <textarea id="nameInput" spellcheck="false"></textarea>
+            <div class="setup-meta">
+              <span id="nameCount">0 sticks</span>
+              <span id="setupStatus" role="status"></span>
+            </div>
+            <div class="setup-actions">
+              <button id="sampleBtn" class="button ghost" type="button">Sample Pack</button>
+              <button id="startBtn" class="button primary" type="button">Start Fetch Run</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="game-screen screen is-hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow dark">Live fetch run</p>
+            <h2>Presentation Stack</h2>
+          </div>
+          <div class="topbar-controls" aria-label="Game controls">
+            <button id="pauseBtn" class="icon-button" type="button" aria-label="Pause or resume">
+              <span class="icon pause-icon" aria-hidden="true"></span>
+              <span id="pauseText">Pause</span>
+            </button>
+            <button id="speedBtn" class="icon-button" type="button" aria-label="Change speed">
+              <span class="icon speed-icon" aria-hidden="true"></span>
+              <span id="speedText">1x</span>
+            </button>
+            <button id="rerunBtn" class="icon-button" type="button" aria-label="Start a new random run">
+              <span class="icon rerun-icon" aria-hidden="true"></span>
+              <span>New Run</span>
+            </button>
+            <button id="namesBtn" class="icon-button" type="button" aria-label="Edit presenter names">
+              <span class="icon list-icon" aria-hidden="true"></span>
+              <span>Names</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="game-layout">
+          <section class="stage-shell" aria-label="Animated park game">
+            <div id="stage" class="stage">
+              <canvas id="gameCanvas"></canvas>
+              <div class="screen-sheen" aria-hidden="true"></div>
+              <div id="toast" class="toast" role="status"></div>
+            </div>
+            <div class="status-strip">
+              <span id="dogStatus">Ready</span>
+              <span id="seedStatus">Seed: --</span>
+            </div>
+          </section>
+
+          <aside class="order-panel" aria-label="Presentation order">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow dark">Zoom lineup</p>
+                <h3>Order</h3>
+              </div>
+              <span id="progressBadge">0/0</span>
+            </div>
+            <ol id="orderList" class="order-list"></ol>
+            <div id="emptyOrder" class="empty-order">The first fetched stick lands here.</div>
+            <div class="panel-actions">
+              <button id="copyBtn" class="button secondary" type="button">Copy Order</button>
+              <button id="finishRerunBtn" class="button ghost dark-ghost" type="button">Run Again</button>
+            </div>
+          </aside>
+        </div>
+
+        <div id="finishModal" class="finish-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+          <div class="finish-card">
+            <p class="eyebrow dark">Pile complete</p>
+            <h2 id="finishTitle">Presentation stack ready</h2>
+            <ol id="finishList" class="finish-list"></ol>
+            <div class="finish-actions">
+              <button id="modalCopyBtn" class="button primary" type="button">Copy Order</button>
+              <button id="modalRerunBtn" class="button secondary" type="button">New Run</button>
+              <button id="modalCloseBtn" class="button ghost dark-ghost" type="button">Watch Park</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
