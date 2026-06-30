@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Golden Retriever Zoom Sorter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/antigravity/assets/index-BFIIRBGA.js"></script>
+    <link rel="stylesheet" crossorigin href="/antigravity/assets/index-DAYnSlxh.css">
+  </head>
+  <body>
+    <!-- 3D Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Container for HTML labels tracking 3D objects -->
+    <div id="labels-container"></div>
+
+    <!-- UI Overlay -->
+    <div id="ui-layer">
+      <div id="menu-panel" class="menu-panel">
+        <h1>3D Zoom Meeting Sorter</h1>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 1rem;">Enter participant names (comma separated):</p>
+        <textarea id="names-input">Alice, Bob, Charlie, Dave, Eve</textarea>
+        <button id="start-btn" class="start-btn">Fetch Order!</button>
+      </div>
+    </div>
+
+    <!-- Results Panel (Hidden initially) -->
+    <div id="results-panel">
+      <h2>Presentation Order</h2>
+      <ul id="results-list">
+        <!-- Results will be injected here -->
+      </ul>
+      <button id="restart-btn" class="start-btn">Reset</button>
+    </div>
+
+  </body>
+</html>
